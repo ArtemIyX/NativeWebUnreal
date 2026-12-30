@@ -45,6 +45,11 @@ class NATIVEWEB_API UNativeWebView final : public UObject
 	GENERATED_BODY()
 
 public:
+	// Keep unique-pointer cleanup in the translation unit with the complete private types.
+	UNativeWebView(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
+	UNativeWebView(FVTableHelper& Helper);
+	~UNativeWebView() override;
+
 	/**
 	 * @brief Performs UObject destruction-time cleanup.
 	 * @note QuickJS/view APIs are game-thread owned; AffineUI D3D11 work runs on the RHI lane.

@@ -53,6 +53,15 @@ namespace
 	}
 }
 
+UNativeWebView::UNativeWebView(const FObjectInitializer& ObjectInitializer)
+	: Super(ObjectInitializer)
+{
+}
+
+DEFINE_VTABLE_PTR_HELPER_CTOR(UNativeWebView);
+
+UNativeWebView::~UNativeWebView() = default;
+
 bool UNativeWebView::Initialize(FName InName, const FString& Html, const FString& Css,
                                 const FString& InPackagedAssetRoot,
                                 const FNativeWebSurfaceConfig& SurfaceConfig,

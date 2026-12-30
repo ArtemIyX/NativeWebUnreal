@@ -652,7 +652,8 @@ bool FNativeWebGpuPresenter::Initialize(UNativeWebView* View, ULocalPlayer* Play
 		OutReason = TEXT("The view, local player, or output texture is unavailable.");
 		return false;
 	}
-	if (!GDynamicRHI || (!IsRHID3D11() && !IsRHID3D12()))
+	const ERHIInterfaceType InterfaceType = GDynamicRHI ? GDynamicRHI->GetInterfaceType() : ERHIInterfaceType::Hidden;
+	if (InterfaceType != ERHIInterfaceType::D3D11 && InterfaceType != ERHIInterfaceType::D3D12)
 	{
 		OutReason = TEXT("The GPU viewport presenter supports only the D3D11 and D3D12 RHIs.");
 		return false;
